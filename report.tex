@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+
+\title{Disease Spread Simulation on Social Networks}
+\author{Project Report}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This document summarises the design and implementation of an interactive simulation that models the spread of an infectious disease across synthetic social network graphs. We detail the modelling assumptions, algorithmic design, complexity analysis, and illustrative results gathered from experimental runs.
+\end{abstract}
+
+\section{Introduction}
+Motivated by the need to understand contagion dynamics in connected populations, we built a modular Python toolkit that combines synthetic graph generation, a probabilistic SIR-inspired simulation engine, and a Tkinter-based GUI for real-time visualisation.
+
+\section{Architecture Overview}
+The project follows a layered structure:
+\begin{itemize}
+    \item \texttt{network\_generator.py} produces Erd\H{o}s--R\'enyi, Watts--Strogatz, and Barab\'asi--Albert graphs.
+    \item \texttt{simulation\_engine.py} implements the infection model with optional recovery.
+    \item \texttt{visualization.py} renders the network graph and infection curve via Matplotlib.
+    \item \texttt{gui.py} orchestrates user input, simulation control, and real-time updates.
+    \item \texttt{utils/analysis.py} formats snapshots and complexity summaries.
+\end{itemize}
+
+\section{Algorithm \& Data Structures}
+We model the population as a NetworkX ``Graph'' where nodes correspond to individuals and edges to social ties. The simulation maintains three disjoint Python sets representing susceptible, infected, and recovered cohorts. During each time step, infected nodes attempt to infect susceptible neighbours with probability $p$, and optionally recover with probability $r$.
+
+\section{Complexity Analysis}
+Let $|V|$ be the number of nodes and $|E|$ the number of edges.
+\begin{itemize}
+    \item \textbf{Per-step time:} In the worst case (all nodes infected), the engine inspects every edge once, yielding $\mathcal{O}(|E|)$.
+    \item \textbf{Space:} We store the graph plus three sets tracking node states: $\mathcal{O}(|V| + |E|)$.
+\end{itemize}
+Empirical timing per iteration is captured in the GUI to correlate theoretical predictions with runtime measurements.
+
+\section{Simulation Results}
+Users can explore how topology influences outbreak dynamics by adjusting parameters in the GUI. Screenshots and infection curves from sample runs should be included here once simulations are executed (placeholders left intentionally).
+
+\section{Conclusion}
+The modular design enables future extensions, such as dynamic parameters, quarantine policies, or alternative recovery models. The accompanying GUI makes the spread process transparent and interactive.
+
+\section*{Future Work}
+\begin{itemize}
+    \item Multi-strain simulations with heterogeneous infection probabilities.
+    \item Exporting infection metrics to CSV for further analysis.
+    \item 3D graph visualisation with Plotly or WebGL.
+\end{itemize}
+
+\end{document}
+
+

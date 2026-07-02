@@ -1,0 +1,59 @@
+\documentclass{beamer}
+
+\usetheme{CambridgeUS}
+\usecolortheme{dolphin}
+
+\title{Disease Spread Simulation}
+\author{Project Overview}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Motivation}
+    \begin{itemize}
+        \item Understand how infectious diseases propagate in social networks.
+        \item Compare the impact of different topology models.
+        \item Provide an interactive sandbox for experimentation.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Architecture}
+    \begin{itemize}
+        \item \textbf{Network Generation}: Erd\H{o}s--R\'enyi, Watts--Strogatz, Barab\'asi--Albert.
+        \item \textbf{Simulation Engine}: Probabilistic infection \& recovery, discrete time steps.
+        \item \textbf{Visualisation}: Matplotlib rendering embedded in Tkinter.
+        \item \textbf{GUI}: Parameter controls, real-time stats, infection curve.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Complexity}
+    \begin{itemize}
+        \item Per-step time complexity $\mathcal{O}(|E|)$ in the worst case.
+        \item Space complexity $\mathcal{O}(|V| + |E|)$.
+        \item Runtime metrics surfaced within the application.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Sample Results}
+    \begin{itemize}
+        \item Include screenshots of the GUI highlighting infection spread.
+        \item Infection curve showcasing outbreak dynamics.
+        \item Discussion of how topology influences peak infection.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Next Steps}
+    \begin{itemize}
+        \item Dynamic parameter adjustments during simulation.
+        \item Quarantine or social distancing interventions.
+        \item Exporting simulation data for offline analysis.
+    \end{itemize}
+\end{frame}
+
+\end{document}
+
+
